@@ -61,6 +61,30 @@ flutter run -t lib/main_prod.dart
 
 Di demo ini keduanya memakai dummyjson.com. Di proyek sungguhan, prod mengarah ke server production.
 
+## Contoh lengkap Dio (GET, POST, PUT, PATCH, DELETE)
+
+`services/api_service.dart` berisi contoh semua method HTTP:
+
+| Method | Fungsi | Endpoint |
+|---|---|---|
+| GET | `fetch()` | `/products?limit=20` |
+| GET | `getProduct(id)` | `/products/1` |
+| GET | `search(keyword)` | `/products/search?q=phone` |
+| POST | `addProduct(product)` | `/products/add` |
+| PUT | `updateProduct(product)` | `/products/1` |
+| PATCH | `updatePrice(id, price)` | `/products/1` |
+| DELETE | `deleteProduct(id)` | `/products/1` |
+
+Ada juga interceptor untuk header token, `LogInterceptor` khusus dev, dan `ApiService.messageOf(e)` untuk mengubah error Dio menjadi pesan yang mudah dipahami.
+
+Coba semuanya ke server sungguhan tanpa membuka aplikasi:
+
+```bash
+dart run tool/coba_api.dart
+```
+
+dummyjson hanya mensimulasikan POST, PUT, PATCH, dan DELETE: responsnya benar, tapi data tidak benar-benar tersimpan.
+
 ## Coba sendiri
 
 - Matikan internet lalu buka halaman produk: `ErrorView` muncul. Nyalakan lagi, tekan **Coba lagi**.
