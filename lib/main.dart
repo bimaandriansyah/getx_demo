@@ -1,9 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'modules/counter/views/counter_page.dart';
+import 'config/app_config.dart';
+import 'routes/routes.dart';
+import 'services/api_service.dart';
+import 'themes/app_theme.dart';
 
-void main() => runApp(const App());
+// `flutter run` tanpa -t memakai server dev.
+void main() => runDemo(flavor: Flavor.dev, baseUrl: 'https://dummyjson.com');
+
+void runDemo({required Flavor flavor, required String baseUrl}) {
+  AppConfig.init(flavor: flavor, baseUrl: baseUrl);
+  // Didaftarkan sekali, diambil di controller dengan Get.find<ApiService>().
+  Get.put(ApiService(), permanent: true);
+  runApp(const App());
+}
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -12,9 +23,10 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'Demo GetX',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF4E7A00)),
-      home: const CounterPage(),
+      debugShowCheckedModeBanner: AppConfig.isDev,
+      theme: AppTheme.light,
+      initialRoute: Routes.home,
+      getPages: Routes.pages,
     );
   }
 }
