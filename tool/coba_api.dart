@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 // Contoh memakai semua method ApiService ke server sungguhan.
 // Jalankan: dart run tool/coba_api.dart
 import 'package:getx_demo/config/app_config.dart';

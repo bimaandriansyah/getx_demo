@@ -21,8 +21,8 @@ class ProductController extends GetxController {
     error.value = null;
     try {
       products.assignAll(await api.fetch());
-    } catch (_) {
-      error.value = 'Gagal memuat data';
+    } catch (e) {
+      error.value = ApiService.messageOf(e);
     }
     isLoading.value = false;
   }

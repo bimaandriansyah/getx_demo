@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:getx_demo/modules/product/models/product.dart';
@@ -30,8 +31,11 @@ void main() {
   });
 
   test('API gagal mengisi error', () async {
-    final c = await load(() async => throw Exception('offline'));
-    expect(c.error.value, 'Gagal memuat data');
+    final c = await load(() async => throw DioException.connectionError(
+          requestOptions: RequestOptions(path: '/products'),
+          reason: 'offline',
+        ));
+    expect(c.error.value, 'Tidak ada koneksi internet');
     expect(c.products, isEmpty);
     expect(c.isLoading.value, isFalse);
   });
