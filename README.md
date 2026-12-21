@@ -75,6 +75,8 @@ Di demo ini keduanya memakai dummyjson.com. Di proyek sungguhan, prod mengarah k
 | PATCH | `updatePrice(id, price)` | `/products/1` |
 | DELETE | `deleteProduct(id)` | `/products/1` |
 
+`ApiService` adalah `GetxService`, bukan `GetxController`. Controller ikut dihapus saat halamannya ditutup, sedangkan service tetap hidup selama aplikasi berjalan. Karena itu service cocok untuk hal yang dipakai banyak halaman, seperti API, penyimpanan, dan data login. Tes `test/service_lifecycle_test.dart` menunjukkan perbedaannya.
+
 Ada juga interceptor untuk header token, `LogInterceptor` khusus dev, dan `ApiService.messageOf(e)` untuk mengubah error Dio menjadi pesan yang mudah dipahami.
 
 Coba semuanya ke server sungguhan tanpa membuka aplikasi:

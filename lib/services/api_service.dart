@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 
 import '../config/app_config.dart';
 import '../modules/product/models/product.dart';
@@ -6,9 +7,13 @@ import '../modules/product/models/product.dart';
 // Satu tempat untuk semua pemanggilan API, memakai Dio.
 // Contoh lengkap: GET (list, detail, query), POST, PUT, PATCH, dan DELETE.
 //
+// GetxService, bukan GetxController: controller ikut dihapus saat halamannya
+// ditutup, sedangkan service tetap hidup selama aplikasi berjalan.
+// Cocok untuk hal yang dipakai banyak halaman: API, penyimpanan, login.
+//
 // Catatan: dummyjson.com hanya mensimulasikan POST, PUT, PATCH, dan DELETE.
 // Responsnya benar, tapi datanya tidak benar-benar tersimpan di server.
-class ApiService {
+class ApiService extends GetxService {
   // `dio` bisa diisi dari luar, misalnya Dio palsu saat testing.
   ApiService({Dio? dio}) : _injected = dio;
 

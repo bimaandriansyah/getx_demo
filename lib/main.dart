@@ -11,8 +11,9 @@ void main() => runDemo(flavor: Flavor.dev, baseUrl: 'https://dummyjson.com');
 
 void runDemo({required Flavor flavor, required String baseUrl}) {
   AppConfig.init(flavor: flavor, baseUrl: baseUrl);
-  // Didaftarkan sekali, diambil di controller dengan Get.find<ApiService>().
-  Get.put(ApiService(), permanent: true);
+  // GetxService: didaftarkan sekali, hidup selama aplikasi berjalan.
+  // Diambil di controller mana pun dengan Get.find<ApiService>().
+  Get.put(ApiService());
   runApp(const App());
 }
 
