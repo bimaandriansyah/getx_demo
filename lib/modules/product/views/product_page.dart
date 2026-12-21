@@ -9,7 +9,8 @@ class ProductPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = Get.put(ProductController());
+    // Sudah dibuat oleh ProductBinding, tinggal diambil.
+    final c = Get.find<ProductController>();
     return Scaffold(
       appBar: AppBar(title: const Text('Produk dari API')),
       // Satu Obx, empat tampilan. Urutan dicek dari atas.

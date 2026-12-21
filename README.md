@@ -38,6 +38,7 @@ lib/
 │   │   ├── controllers/      // CounterController
 │   │   └── views/
 │   └── product/
+│       ├── bindings/         // ProductBinding: dipasang di route
 │       ├── controllers/      // ProductController: loading, error, data
 │       ├── models/           // Product
 │       └── views/
